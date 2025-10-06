@@ -1,0 +1,31 @@
+[project]
+name = "pkg_tutorial"
+version = "0.1.0"
+description = "A python package tutorial."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.3.0",
+    "ruff>=0.13.3",
+]
+
+[project.scripts]
+# test = "pytest"
+main = "pkg_tutorial.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+packages = ["src/pkg_tutorial"]
+only-packages = true
+
+[[tool.uv.index]]
+name = "pkg-tutorial-dmorand17"
+url = "https://test.pypi.org/simple/"
+publish-url = "https://test.pypi.org/legacy/"
+explicit = true
